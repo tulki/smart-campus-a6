@@ -1,0 +1,6 @@
+$ eslint (security + basic rules) code-based/src/*.js code-based/build.js
+exit 0
+$ eslint low-code/Rules.jsobject.js (module)
+exit 0
+$ grep for dangerous sinks (innerHTML, eval, new Function, document.write, fetch)
+none

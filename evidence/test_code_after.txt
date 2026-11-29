@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: T1: Valid free interval -> Available
+ok 1 - T1: Valid free interval -> Available
+  ---
+  duration_ms: 1.379501
+  type: 'test'
+  ...
+# Subtest: T2: Overlap with an existing booking -> Unavailable (overlap 09:00-10:00)
+ok 2 - T2: Overlap with an existing booking -> Unavailable (overlap 09:00-10:00)
+  ---
+  duration_ms: 0.205175
+  type: 'test'
+  ...
+# Subtest: T3: Blocked room -> Unavailable (blocked)
+ok 3 - T3: Blocked room -> Unavailable (blocked)
+  ---
+  duration_ms: 0.090136
+  type: 'test'
+  ...
+# Subtest: T4: Duration = 0 -> Validation error
+ok 4 - T4: Duration = 0 -> Validation error
+  ---
+  duration_ms: 0.103793
+  type: 'test'
+  ...
+# Subtest: T5: Duration = 121 minutes -> Validation error
+ok 5 - T5: Duration = 121 minutes -> Validation error
+  ---
+  duration_ms: 0.192275
+  type: 'test'
+  ...
+# Subtest: T6: Past start time -> Validation error
+ok 6 - T6: Past start time -> Validation error
+  ---
+  duration_ms: 1.354233
+  type: 'test'
+  ...
+# Subtest: T7: Adjacent non-overlapping interval -> Available (10:00-12:00 touches both bookings)
+ok 7 - T7: Adjacent non-overlapping interval -> Available (10:00-12:00 touches both bookings)
+  ---
+  duration_ms: 0.184598
+  type: 'test'
+  ...
+# Subtest: T8: booking data unchanged after checks
+ok 8 - T8: booking data unchanged after checks
+  ---
+  duration_ms: 0.316955
+  type: 'test'
+  ...
+# Subtest: AC6: empty / malformed input gives a validation message
+ok 9 - AC6: empty / malformed input gives a validation message
+  ---
+  duration_ms: 0.496913
+  type: 'test'
+  ...
+# Subtest: F1: a booking with a broken time gives SYSTEM_ERROR, not a wrong Available
+ok 10 - F1: a booking with a broken time gives SYSTEM_ERROR, not a wrong Available
+  ---
+  duration_ms: 1.156428
+  type: 'test'
+  ...
+# Subtest: F2: missing or wrong booking data never throws
+ok 11 - F2: missing or wrong booking data never throws
+  ---
+  duration_ms: 0.272596
+  type: 'test'
+  ...
+# Subtest: F3: duration accepts only plain whole numbers
+ok 12 - F3: duration accepts only plain whole numbers
+  ---
+  duration_ms: 0.381439
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.271597

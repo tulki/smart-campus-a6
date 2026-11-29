@@ -1,0 +1,7 @@
+F1 booking end '10:0' (should not be Available) -> {"available":false,"reasonCode":"SYSTEM_ERROR","message":"System error: booking data is invalid (B1). Please try again later."}
+F2 bookings = null -> {"available":false,"reasonCode":"SYSTEM_ERROR","message":"System error: booking data is not available. Please try again later."}
+F2 bookings = {} -> {"available":false,"reasonCode":"SYSTEM_ERROR","message":"System error: booking data is not available. Please try again later."}
+F3 duration '1e2' -> {"available":false,"reasonCode":"INVALID_DURATION","message":"Validation error: Duration must be a whole number of minutes."}
+F3 duration '0x3C' -> {"available":false,"reasonCode":"INVALID_DURATION","message":"Validation error: Duration must be a whole number of minutes."}
+F4 now '00:00', start 08:00 -> {"available":true,"reasonCode":"AVAILABLE","message":"Available: Study Room A (fictional) is free from 08:00 to 08:30."}
+F5 title with <img onerror> -> "Unavailable: 09:30-10:00 overlaps the existing booking 09:00-10:00 (<img src=x onerror=alert(1)>)."

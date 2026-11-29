@@ -1,0 +1,7 @@
+F1 booking end '10:0' (should not be Available) -> {"available":true,"reasonCode":"AVAILABLE","message":"Available: Study Room A (fictional) is free from 09:30 to 10:00."}
+F2 bookings = null -> THROWS TypeError: Cannot read properties of null (reading 'find')
+F2 bookings = {} -> THROWS TypeError: bookings.find is not a function
+F3 duration '1e2' -> {"available":false,"reasonCode":"OVERLAP","message":"Unavailable: 10:30-12:10 overlaps the existing booking 12:00-13:00 (Study group)."}
+F3 duration '0x3C' -> {"available":true,"reasonCode":"AVAILABLE","message":"Available: Study Room A (fictional) is free from 10:30 to 11:30."}
+F4 now '00:00', start 08:00 -> {"available":true,"reasonCode":"AVAILABLE","message":"Available: Study Room A (fictional) is free from 08:00 to 08:30."}
+F5 title with <img onerror> -> "Unavailable: 09:30-10:00 overlaps the existing booking 09:00-10:00 (<img src=x onerror=alert(1)>)."
