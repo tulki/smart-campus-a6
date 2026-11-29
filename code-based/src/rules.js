@@ -36,6 +36,8 @@ function validateRequest(req) {
   if (start === null) return invalid("INVALID_START", "Start time is required and must be a valid time (HH:MM).");
   const raw = typeof req.duration === "string" ? req.duration.trim() : req.duration;
   if (raw === "" || raw === null || raw === undefined) return invalid("INVALID_DURATION", "Duration is required.");
+  if (typeof raw === "string" && !/^\d+$/.test(raw)) // review fix F3: no "1e2" or "0x3C"
+    return invalid("INVALID_DURATION", "Duration must be a whole number of minutes.");
   const duration = Number(raw);
   if (!Number.isInteger(duration)) return invalid("INVALID_DURATION", "Duration must be a whole number of minutes.");
   if (duration <= 0 || duration > MAX_DURATION)
@@ -63,11 +65,34 @@ function calculateAvailability({ start, end, blocked }, bookings) {
   return { available: true, reasonCode: "AVAILABLE", message: `Available: ${ROOM_NAME} is free from ${fmt(start)} to ${fmt(end)}.` };
 }
 
-// Public entry point: validation first, then the deterministic decision. Read-only on bookings.
-function checkRoom(req, bookings = BOOKINGS) {
-  const v = validateRequest(req);
-  return v.ok ? calculateAvailability(v.value, bookings) : v.result;
+// ---------- 3. Failure handling (review fixes F1, F2) ----------
+function systemError(text) {
+  return { available: false, reasonCode: "SYSTEM_ERROR", message: "System error: " + text + " Please try again later." };
 }
 
-const Rules = { ROOM_NAME, MAX_DURATION, DEFAULT_NOW, BOOKINGS, parseTime, fmt, validateRequest, calculateAvailability, checkRoom };
+// F1: a booking with a broken time must not be skipped silently (it gave a wrong "Available").
+function bookingsProblem(bookings) {
+  if (!Array.isArray(bookings)) return "booking data is not available.";
+  for (const b of bookings) {
+    const s = parseTime(b && b.start), e = parseTime(b && b.end);
+    if (s === null || e === null || e <= s) return `booking data is invalid (${(b && b.id) || "unknown id"}).`;
+  }
+  return null;
+}
+
+// Public entry point: validation first, then the deterministic decision. Read-only on bookings.
+// F2: never throws - an unexpected failure becomes a SYSTEM_ERROR message instead of a crash.
+function checkRoom(req, bookings = BOOKINGS) {
+  try {
+    const v = validateRequest(req || {});
+    if (!v.ok) return v.result;
+    const problem = bookingsProblem(bookings);
+    if (problem) return systemError(problem);
+    return calculateAvailability(v.value, bookings);
+  } catch {
+    return systemError("the check could not be completed.");
+  }
+}
+
+const Rules = { bookingsProblem, ROOM_NAME, MAX_DURATION, DEFAULT_NOW, BOOKINGS, parseTime, fmt, validateRequest, calculateAvailability, checkRoom };
 if (typeof module !== "undefined") module.exports = Rules;

@@ -16,11 +16,18 @@
     }
   }
 
+  function kind(res) {
+    if (res.available) return ["ok", "Available"];
+    if (res.reasonCode === "SYSTEM_ERROR") return ["warn", "Could not check"];
+    return res.message.startsWith("Validation") ? ["warn", "Invalid input"] : ["bad", "Unavailable"];
+  }
+
   function show(res) {
-    result.className = "result " + (res.available ? "ok" : res.message.startsWith("Validation") ? "warn" : "bad");
+    const [cls, title] = kind(res);
+    result.className = "result " + cls;
     result.replaceChildren();
     const head = document.createElement("strong");
-    head.textContent = res.available ? "Available" : res.message.startsWith("Validation") ? "Invalid input" : "Unavailable";
+    head.textContent = title;
     const msg = document.createElement("div");
     msg.textContent = res.message;
     const code = document.createElement("small");
