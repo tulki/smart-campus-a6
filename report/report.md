@@ -167,7 +167,7 @@ The AI returned six candidate findings. I checked each one myself with `review/p
 | F5 | Security (XSS) | The booking title is put into the message string, `rules.js:60`, so an HTML title could run script | **Unsupported** | Message string does contain the raw title, but `ui.js` shows it only with `textContent`; runtime probe with `<img onerror>` - no alert, 0 `img` elements in the result | No change |
 | F6 | Maintainability | The rules exist twice (rules.js and the Appsmith JS object), so a fix in one does not reach the other; the same `Number(raw)` pattern is at `Rules.jsobject.js:29` | **Plausible / unverified** | Found by reading; I did not re-run the probes inside Appsmith | Not fixed - remaining limitation |
 
-**Fixes and regression tests.** Three meaningful issues were fixed (F1, F2, F3), each with a regression test in `code-based/tests/review_fixes.test.js`. The fix is one commit after the baseline commit, so the diff shows exactly what changed (4 files, +76 / -12 lines). Test run after the fixes: **12 / 12 passed** (`evidence/test_code_after.txt`).
+**Fixes and regression tests.** Three meaningful issues were fixed (F1, F2, F3), each with a regression test in `code-based/tests/review_fixes.test.js`. The fix is one commit after the baseline commit, so the diff shows exactly what changed (5 files, +103 / -12 lines, with the new test file). Test run after the fixes: **12 / 12 passed** (`evidence/test_code_after.txt`).
 
 ```
 F1 booking end '10:0'  before -> available: true,  AVAILABLE
